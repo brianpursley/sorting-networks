@@ -8,6 +8,12 @@ The constructor incorporates sorting and merging components from Bert Dobbelaere
 
 Dobbelaere credits David C. Van Voorhis’s four-way merging method in two entries used as sources for merger components. [49-input source](https://bertdobbelaere.github.io/sorting_networks_extended.html#N49L365D21) · [57-input source](https://bertdobbelaere.github.io/sorting_networks_extended.html#N57L454D21)
 
+## forgottenl5’s 49-input network
+
+Copyright (c) 2026 forgottenl5
+
+`Sort_49_364_21` and its diagram adapt forgottenl5’s 364-comparison, 22-layer network. [Source network](https://github.com/forgottenl5/sorting-network-n49/blob/8410561e084a78215ba09baebe53fa85c8c20ae9/n49_364_d22_layers.txt) · [Upstream MIT license](https://github.com/forgottenl5/sorting-network-n49/blob/8410561e084a78215ba09baebe53fa85c8c20ae9/LICENSE)
+
 ## Jannik Wiest’s networks and SAT checker
 
 Copyright (c) 2026 Jannik Wiest

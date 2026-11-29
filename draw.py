@@ -9,7 +9,7 @@ import sys
 
 
 def unique_fields(items):
-    """Reject JSON objects with repeated field names."""
+    """Reject repeated JSON field names so the network has one interpretation."""
     fields = {}
     for name, value in items:
         if name in fields:
@@ -19,15 +19,16 @@ def unique_fields(items):
 
 
 def pack_layers(wire_count, pairs):
-    """Put each comparator in the earliest layer available on both wires."""
+    """Validate the comparators and put each in the earliest layer available on both wires."""
     next_layer = [0] * wire_count
     layers = []
     for index, pair in enumerate(pairs):
-        if not isinstance(pair, list) or len(pair) != 2:
-            raise ValueError(f"expected two wire indices at comparator {index}")
+        if not isinstance(pair, (list, tuple)) or len(pair) != 2:
+            raise ValueError(f"comparator {index} must have two wire indices")
         a, b = pair
         if type(a) is not int or type(b) is not int or not 0 <= a < b < wire_count:
             raise ValueError(f"invalid wire pair at comparator {index}: {pair}")
+
         layer = max(next_layer[a], next_layer[b])
         if layer == len(layers):
             layers.append([])

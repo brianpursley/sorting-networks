@@ -22,19 +22,42 @@ def unique_fields(items):
     return fields
 
 
+def pack_layers(wire_count, pairs):
+    """Validate the comparators and put each in the earliest layer available on both wires."""
+    next_layer = [0] * wire_count
+    layers = []
+    for index, pair in enumerate(pairs):
+        if not isinstance(pair, (list, tuple)) or len(pair) != 2:
+            raise ValueError(f"comparator {index} must have two wire indices")
+        a, b = pair
+        if type(a) is not int or type(b) is not int or not 0 <= a < b < wire_count:
+            raise ValueError(f"invalid wire pair at comparator {index}: {pair}")
+
+        layer = max(next_layer[a], next_layer[b])
+        if layer == len(layers):
+            layers.append([])
+        layers[layer].append((a, b))
+        next_layer[a] = next_layer[b] = layer + 1
+    return layers
+
+
 def verify(network):
     if not isinstance(network, dict):
         raise ValueError("expected a JSON object describing a network")
     n, size, depth = network.get("N"), network.get("L"), network.get("D")
-    if any(type(v) is not int for v in (n, size, depth)) or n < 1:
-        raise ValueError("expected integers N, L and D with N >= 1")
+    if type(n) is not int or n < 1:
+        raise ValueError("N must be a positive integer")
+    if type(size) is not int or size < 0:
+        raise ValueError("L must be a nonnegative integer")
+    if type(depth) is not int or depth < 0:
+        raise ValueError("D must be a nonnegative integer")
     pairs = network.get("nw")
     if not isinstance(pairs, list):
         raise ValueError("expected a list of comparators in nw")
     if len(pairs) != size:
         raise ValueError("comparator count disagrees with L")
-    # The minimum can start on any wire and must reach wire 0. Connecting
-    # all n wires takes at least n - 1 comparators.
+    # Connecting n wires requires at least n - 1 comparators.
+    # Check this before allocating storage for all n wires.
     if size < n - 1:
         raise ValueError(f"too few comparators to connect {n} wires")
 
@@ -42,27 +65,15 @@ def verify(network):
     if check_symmetry and type(network["symmetric"]) is not bool:
         raise ValueError("symmetric must be a JSON boolean")
 
-    last_layer = [0] * n
-    layered_pairs = set()
-    for i, pair in enumerate(pairs):
-        if not isinstance(pair, (list, tuple)) or len(pair) != 2:
-            raise ValueError(f"comparator {i} must have two wire indices")
-        a, b = pair
-        if type(a) is not int or type(b) is not int or not 0 <= a < b < n:
-            raise ValueError(f"invalid wire pair at comparator {i}: {pair}")
-        # A comparator must follow the last comparison on each of its two wires.
-        layer = 1 + max(last_layer[a], last_layer[b])
-        last_layer[a] = last_layer[b] = layer
-        if check_symmetry:
-            layered_pairs.add((layer, a, b))
-    packed_depth = max(last_layer)
+    layers = pack_layers(n, pairs)
+    packed_depth = len(layers)
     if packed_depth != depth:
         raise ValueError(f"packed depth is {packed_depth}, file declares {depth}")
 
     if check_symmetry:
         symmetric = all(
-            (layer, n - 1 - b, n - 1 - a) in layered_pairs
-            for layer, a, b in layered_pairs
+            set(layer) == {(n - 1 - b, n - 1 - a) for a, b in layer}
+            for layer in layers
         )
         if network["symmetric"] != symmetric:
             raise ValueError(f"symmetric should be {json.dumps(symmetric)} for the packed layers")
@@ -72,34 +83,48 @@ def verify(network):
 
 
 def counterexample_cnf(n, pairs):
-    """Encode a binary input with an unsorted output in DIMACS CNF."""
-    # wires[i] is the Boolean variable for the current value on wire i.
-    wires = list(range(1, n + 1))
-    variables = n
+    """Build a DIMACS CNF formula asking whether any binary input produces an unsorted output."""
+    # wire_vars[i] is the SAT variable for the bit currently on wire i.
+    wire_vars = list(range(1, n + 1))
+    variable_count = n
     clauses = []
 
     # Each clause is an OR of literals. A negative literal negates its variable.
     # A satisfying assignment must make every clause true.
     for a, b in pairs:
-        x, y = wires[a], wires[b]
-        low, high = variables + 1, variables + 2
-        variables += 2
-        # For bits, low = x AND y and high = x OR y.
-        clauses.extend([(-low, x), (-low, y), (low, -x, -y)])
-        clauses.extend([(high, -x), (high, -y), (-high, x, y)])
-        wires[a], wires[b] = low, high
+        x, y = wire_vars[a], wire_vars[b]
+        low, high = variable_count + 1, variable_count + 2
+        variable_count += 2
+        # low = x AND y
+        clauses.extend([
+            (-low, x),
+            (-low, y),
+            (low, -x, -y)
+        ])
+        # high = x OR y
+        clauses.extend([
+            (high, -x),
+            (high, -y),
+            (-high, x, y)
+        ])
+        wire_vars[a], wire_vars[b] = low, high
 
-    # Selecting a pair forces its outputs to (1, 0). One such pair suffices
-    # to witness an unsorted output, so at least one selector must be true.
-    inversions = []
-    for left, right in zip(wires, wires[1:]):
-        variables += 1
-        inversion = variables
-        inversions.append(inversion)
-        clauses.extend([(-inversion, left), (-inversion, -right)])
-    clauses.append(inversions)  # For one wire this is an unsatisfiable empty clause.
+    inversion_selectors = []
+    for left, right in zip(wire_vars, wire_vars[1:]):
+        variable_count += 1
+        selector = variable_count
+        inversion_selectors.append(selector)
+        # A true selector requires (left, right) = (1, 0).
+        # A false selector satisfies both clauses regardless of the outputs.
+        clauses.extend([
+            (-selector, left),
+            (-selector, -right)
+        ])
 
-    lines = [f"p cnf {variables} {len(clauses)}"]
+    # Require at least one adjacent (1, 0). For one wire, this empty clause is false.
+    clauses.append(inversion_selectors)
+
+    lines = [f"p cnf {variable_count} {len(clauses)}"]
     for clause in clauses:
         lines.append(" ".join(str(value) for value in (*clause, 0)))
     return "\n".join(lines) + "\n"
@@ -109,17 +134,17 @@ def check_sorting(n, pairs):
     """Ask CaDiCaL whether any binary input produces an unsorted output."""
     try:
         result = subprocess.run(
-            ["cadical", "-q", "-n"], input=counterexample_cnf(n, pairs),
+            ["cadical", "--quiet", "--no-witness"], input=counterexample_cnf(n, pairs),
             capture_output=True, text=True,
         )
     except FileNotFoundError as error:
         raise RuntimeError("CaDiCaL is required. Install cadical and put it on PATH.") from error
 
     # CaDiCaL returns 20 for UNSAT and 10 for SAT. Only UNSAT proves sorting.
-    statuses = [line for line in result.stdout.splitlines() if line.startswith("s ")]
-    if result.returncode == 20 and statuses == ["s UNSATISFIABLE"]:
+    status_lines = [line for line in result.stdout.splitlines() if line.startswith("s ")]
+    if result.returncode == 20 and status_lines == ["s UNSATISFIABLE"]:
         return
-    if result.returncode == 10 and statuses == ["s SATISFIABLE"]:
+    if result.returncode == 10 and status_lines == ["s SATISFIABLE"]:
         raise ValueError("some binary input produces an unsorted output")
     detail = result.stderr.strip() or result.stdout.strip() or "no solver output"
     raise RuntimeError(f"CaDiCaL did not confirm sorting (exit {result.returncode}): {detail}")
@@ -138,7 +163,7 @@ def main():
             failed = True
         else:
             print(f"{path}: verified {n} inputs, {size} comparators, {depth} layers", flush=True)
-    return int(failed)
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
