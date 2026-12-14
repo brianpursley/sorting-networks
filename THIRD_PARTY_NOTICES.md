@@ -6,7 +6,7 @@ Copyright (c) 2017 bertdobbelaere
 
 The constructor incorporates sorting and merging components from Bert Dobbelaere’s list. The corresponding comparator sequences also appear as JSON files in his SorterHunter repository, which carries the MIT License. [List of sorting networks](https://bertdobbelaere.github.io/sorting_networks_extended.html) · [Network files in the SorterHunter repository](https://github.com/bertdobbelaere/SorterHunter/tree/a18ee1743733c76ba07f08f990139a2d6840230a/Networks/Sorters) · [SorterHunter MIT license](https://github.com/bertdobbelaere/SorterHunter/blob/a18ee1743733c76ba07f08f990139a2d6840230a/LICENSE)
 
-Dobbelaere credits David C. Van Voorhis’s four-way merging method in two entries used as sources for merger components. [49-input source](https://bertdobbelaere.github.io/sorting_networks_extended.html#N49L365D21) · [57-input source](https://bertdobbelaere.github.io/sorting_networks_extended.html#N57L454D21)
+Several networks use David C. Van Voorhis’s four-way merging method.
 
 ## forgottenl5’s 49-input network
 
