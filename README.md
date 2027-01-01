@@ -19,8 +19,10 @@ A dagger (†) marks a network superseded within this catalog. For the same inpu
 | 41 | 282 | 17 | v1.3.0 | [JSON](networks/Sort_41_282_17.json) | [SVG](diagrams/Sort_41_282_17.svg) |
 | 42 | 291 | 17 | v1.3.0 | [JSON](networks/Sort_42_291_17.json) | [SVG](diagrams/Sort_42_291_17.svg) |
 | 45 | 323 | 18 | v1.3.0 | [JSON](networks/Sort_45_323_18.json) | [SVG](diagrams/Sort_45_323_18.svg) |
-| 45 | 331 | 17 | v1.3.0 | [JSON](networks/Sort_45_331_17.json) | [SVG](diagrams/Sort_45_331_17.svg) |
-| 46 | 341 | 17 | v1.3.0 | [JSON](networks/Sort_46_341_17.json) | [SVG](diagrams/Sort_46_341_17.svg) |
+| 45 | 330 | 17 | v1.4.0 | [JSON](networks/Sort_45_330_17.json) | [SVG](diagrams/Sort_45_330_17.svg) |
+| 45 | 331 | 17 | v1.3.0 † | [JSON](networks/Sort_45_331_17.json) | [SVG](diagrams/Sort_45_331_17.svg) |
+| 46 | 338 | 17 | v1.4.0 | [JSON](networks/Sort_46_338_17.json) | [SVG](diagrams/Sort_46_338_17.svg) |
+| 46 | 341 | 17 | v1.3.0 † | [JSON](networks/Sort_46_341_17.json) | [SVG](diagrams/Sort_46_341_17.svg) |
 | 47 | 362 | 17 | v1.3.0 | [JSON](networks/Sort_47_362_17.json) | [SVG](diagrams/Sort_47_362_17.svg) |
 | 48 | 373 | 17 | v1.3.0 | [JSON](networks/Sort_48_373_17.json) | [SVG](diagrams/Sort_48_373_17.svg) |
 
@@ -88,15 +90,23 @@ A dagger (†) marks a network superseded within this catalog. For the same inpu
 
 | Inputs | Comparators | Layers | First release | Network |
 | ---: | ---: | ---: | :---: | :---: |
-| 128 | 1,419 | 27 | v1.2.0 | [JSON](networks/large/Sort_128_1419_27.json) |
+| 128 | 1,409 | 28 | v1.4.0 | [JSON](networks/large/Sort_128_1409_28.json) |
+| 128 | 1,413 | 27 | v1.4.0 | [JSON](networks/large/Sort_128_1413_27.json) |
+| 128 | 1,419 | 27 | v1.2.0 † | [JSON](networks/large/Sort_128_1419_27.json) |
 | 128 | 1,421 | 27 | v1.0.0 † | [JSON](networks/large/Sort_128_1421_27.json) |
 | 128 | 1,433 | 26 | v1.3.0 | [JSON](networks/large/Sort_128_1433_26.json) |
 | 128 | 1,447 | 26 | v1.2.0 † | [JSON](networks/large/Sort_128_1447_26.json) |
-| 256 | 3,639 | 38 | v1.0.0 | [JSON](networks/large/Sort_256_3639_38.json) |
-| 256 | 3,643 | 37 | v1.3.0 | [JSON](networks/large/Sort_256_3643_37.json) |
-| 256 | 3,651 | 36 | v1.3.0 | [JSON](networks/large/Sort_256_3651_36.json) |
-| 256 | 3,655 | 35 | v1.3.0 | [JSON](networks/large/Sort_256_3655_35.json) |
-| 512 | 9,327 | 47 | v1.0.0 | [JSON](networks/large/Sort_512_9327_47.json) |
+| 256 | 3,629 | 36 | v1.4.0 | [JSON](networks/large/Sort_256_3629_36.json) |
+| 256 | 3,637 | 35 | v1.4.0 | [JSON](networks/large/Sort_256_3637_35.json) |
+| 256 | 3,639 | 38 | v1.0.0 † | [JSON](networks/large/Sort_256_3639_38.json) |
+| 256 | 3,643 | 37 | v1.3.0 † | [JSON](networks/large/Sort_256_3643_37.json) |
+| 256 | 3,651 | 36 | v1.3.0 † | [JSON](networks/large/Sort_256_3651_36.json) |
+| 256 | 3,655 | 35 | v1.3.0 † | [JSON](networks/large/Sort_256_3655_35.json) |
+| 256 | 3,657 | 34 | v1.4.0 | [JSON](networks/large/Sort_256_3657_34.json) |
+| 512 | 9,313 | 44 | v1.4.0 | [JSON](networks/large/Sort_512_9313_44.json) |
+| 512 | 9,327 | 47 | v1.0.0 † | [JSON](networks/large/Sort_512_9327_47.json) |
+| 512 | 9,337 | 43 | v1.4.0 | [JSON](networks/large/Sort_512_9337_43.json) |
+| 512 | 9,701 | 42 | v1.4.0 | [JSON](networks/large/Sort_512_9701_42.json) |
 
 ## Verification
 
@@ -118,6 +128,7 @@ Every network in the catalog passed the same check. The verifier checks the comp
 
 | Version | Release date | Networks added | Total networks |
 | :--- | :--- | ---: | ---: |
+| [v1.4.0](https://doi.org/10.5281/zenodo.25871849) | January 1, 2027 | 10 | 83 |
 | [v1.3.0](https://doi.org/10.5281/zenodo.25575446) | December 23, 2026 | 29 | 73 |
 | [v1.2.0](https://doi.org/10.5281/zenodo.25173420) | December 13, 2026 | 9 | 44 |
 | [v1.1.0](https://doi.org/10.5281/zenodo.24661188) | November 29, 2026 | 6 | 35 |
@@ -129,5 +140,6 @@ Every network in the catalog passed the same check. The verifier checks the comp
 * Several networks adapt designs from [Bert Dobbelaere’s list of sorting networks](https://bertdobbelaere.github.io/sorting_networks_extended.html), including work by Finn Spies and Thanh Van Nguyen. The catalog also uses sorting and merging components from that list.
 * The 364-comparator network for 49 inputs adapts [forgottenl5’s 22-layer network](https://github.com/forgottenl5/sorting-network-n49/blob/8410561e084a78215ba09baebe53fa85c8c20ae9/n49_364_d22_layers.txt).
 * The 22-layer networks for 50 and 57 inputs use modified mergers from [Jannik Wiest’s CC BY 4.0 source networks](https://github.com/Siekwie/new-sorting-networks-n49-n62/tree/8a4f1e9831a23901b3f707e8b8b6013356c2beee/networks).
+* Several larger networks use merging components from [Syed Ahsan Ghaffar’s Young Merge](https://github.com/Syed-ghaffar/young-merge), which builds on [Anton Totomanov’s SortForge](https://github.com/sortforge/sortforge).
 * [Source credits and upstream notices](THIRD_PARTY_NOTICES.md)
 * [Citation](CITATION.cff)
